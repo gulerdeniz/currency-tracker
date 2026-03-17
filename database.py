@@ -3,6 +3,7 @@ from __future__ import annotations
 import sqlite3
 from pathlib import Path
 from typing import Iterable, Optional, Tuple
+import pandas as pd
 
 DB_PATH = Path(__file__).with_name("rates.db")
 def get_conn(db_path: Path = DB_PATH) -> sqlite3.Connection:
@@ -82,3 +83,17 @@ def latest_for_date(conn: sqlite3.Connection, *, date: str, base_currency: str) 
         (date, base_currency),
     )
     return cur.fetchall()
+
+
+def load_rates_dataframe(conn: sqlite3.Connection, date: str, base: str) -> pd.DataFrame:
+    df= pd.read_sql_query(
+            """
+            SELECT date, base_currency, target_currency, rate
+            FROM fx_rates
+            WHERE date = ? AND base_currency = ?
+            ORDER BY target_currency
+            """,
+            conn,
+            params=(date, base),
+        )
+    return df 
