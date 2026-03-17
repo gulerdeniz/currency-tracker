@@ -10,7 +10,7 @@ class Report:
         return (top10, bot10)
 
 
-    def create_report_file(self, df:DataFrame, date: str, base: str):
+    def create_report_file(self, df: pd.DataFrame, date: str, base: str):
         report_name = f"report_{date}_{base}.xlsx"
         top10, bot10 = self.prepare_report_data(df)
         with pd.ExcelWriter(report_name) as writer:
