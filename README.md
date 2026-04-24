@@ -1,5 +1,9 @@
 # Currency Tracker
 
+## Version
+
+Current version: **v1.0.1**
+
 A Python-based currency tracking and reporting tool that fetches exchange rates from a public API, stores them in SQLite, and generates analytical reports.
 
 ## Features
@@ -34,12 +38,33 @@ A Python-based currency tracking and reporting tool that fetches exchange rates 
 currency_tracker/
 ├── api.py
 ├── database.py
+├── transform.py
+├── reporting.py
 ├── main.py
 ├── tests/
 │ ├── test_api.py
 │ └── test_db.py
 ├── requirements.txt
 └── README.md
+
+## Architecture
+
+The project is organized into separate layers:
+
+## Module	Responsibility
+- api.py	Handles communication with the exchange rate API
+- database.py	Manages SQLite persistence and SQL queries
+- transform.py	Converts API payloads into database rows
+- reporting.py	Prepares analytical reports and exports Excel files
+- main.py	Orchestrates the full pipeline
+
+## Pipeline
+
+The application follows a simple data pipeline:
+
+API → Transform → Database → Reporting → Excel
+
+
 
 ## Installation
 
